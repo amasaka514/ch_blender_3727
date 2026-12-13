@@ -1,0 +1,83 @@
+{
+ "automatic_checks": [
+  {
+   "check": "final_run_exit_code",
+   "result": "pass",
+   "evidence": "execution.log"
+  },
+  {
+   "check": "final_render_dimensions",
+   "result": "pass",
+   "evidence": {
+    "main.png": "3840x2160",
+    "structure.png": "3840x2160",
+    "detail.png": "3840x2160"
+   }
+  },
+  {
+   "check": "snapshot_before_each_guidance",
+   "result": "pass",
+   "evidence": "user_prompt_rounds.jsonl（每轮 snapshot_captured_at 早于 user_prompt_at）"
+  },
+  {
+   "check": "snapshot_code_matches_previous_round",
+   "result": "pass",
+   "evidence": "code_snapshots/ 与 comparison/round_NNN_after/solution.py 的 SHA-256 一致"
+  },
+  {
+   "check": "builder_session_did_not_read_rubric",
+   "result": "pass",
+   "evidence": "会话记录中没有读取 rubric.json 的工具调用"
+  },
+  {
+   "check": "independent_rerun",
+   "result": "in_progress",
+   "evidence": "换目录复跑已生成工程文件和前 6 张渲染图，尚未结束"
+  }
+ ],
+ "issues": [
+  "模型自评未达到任务达标线：总分、三个维度的比例和相对基线的净分差都未达到，见 comparison/scores.json。",
+  "comparison/scores.json 的评分者是模型，不是真人。",
+  "加密分卷、age 密文尚未生成，需中标后取得订单编号和公钥。",
+  "完整对话的原始记录（rollout .jsonl）只放在加密交付包里，没有放进公开仓库；公开仓库里是整理版 transcript.md。"
+ ],
+ "effective_guidance": [
+  {
+   "round_id": "round_001",
+   "user_prompt_at": "2026-12-13T10:19:40+08:00",
+   "before": "code_snapshots/before_user_prompt_001/renders/main.png",
+   "after": "comparison/round_001_after/renders/main.png",
+   "summary": "1，车身建模需优化，车尾过窄，车头不够平滑。2，我认为操作说明牌需要设置得更明显些，至少让每个位置充电的人都能够看到该如"
+  },
+  {
+   "round_id": "round_002",
+   "user_prompt_at": "2026-12-13T10:29:32+08:00",
+   "before": "code_snapshots/before_user_prompt_002/renders/main.png",
+   "after": "comparison/round_002_after/renders/main.png",
+   "summary": "我觉得大场景的效果没有问题，但细节方面，由于我们的任务为充电站，所以充电桩和汽车连接的细节（如图5，后拍充电桩、充电枪与"
+  },
+  {
+   "round_id": "round_003",
+   "user_prompt_at": "2026-12-13T10:38:32+08:00",
+   "before": "code_snapshots/before_user_prompt_003/renders/main.png",
+   "after": "comparison/round_003_after/renders/main.png",
+   "summary": "第4轮修改说明：参考真实的汽车尾部【整体照片】，现在充电接口没有问题，但真实的汽车尾部是圆滑的曲线（车身呈流线型），有后"
+  },
+  {
+   "round_id": "round_004",
+   "user_prompt_at": "2026-12-13T10:47:44+08:00",
+   "before": "code_snapshots/before_user_prompt_004/renders/main.png",
+   "after": "comparison/round_004_after/renders/main.png",
+   "summary": "第5轮修改说明：本次为最终版前的细节完成与检查。1、全面检查可能的穿模与显示bug，修复到合理自然。2，最终成品预览图，"
+  },
+  {
+   "round_id": "round_005",
+   "user_prompt_at": "2026-12-13T10:56:11+08:00",
+   "before": "code_snapshots/before_user_prompt_005/renders/main.png",
+   "after": "comparison/round_005_after/renders/main.png",
+   "summary": "发现一个小问题，额外修改第6轮：车尾导流翼的结构不对，参考可商用参考图，重新修改。"
+  }
+ ],
+ "final_quality_status": "self_assessed_below_threshold",
+ "generated_at": "2026-12-13T11:24:41+08:00"
+}
