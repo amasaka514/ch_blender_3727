@@ -42,7 +42,7 @@
  "file_hashes": {
   "execution.log": "sha256:5de7f8ebc698d081f30e969d7ffd27df2b9774d71576d25fcb4b0765e63d6e8c",
   "prompt.md": "sha256:4bca952df73cd018970c347b7b5c2b132f64472f0eb1f58e9475ebc451556168",
-  "qc.json": "sha256:9b384c7f8ff8b4e6e468db953a34e8786bc54976e20fded321306056034812e8",
+  "qc.json": "sha256:8d6ea8f5ab0a2f4b5d60420fdcce0e39a966ab33ca0951f94d0e581a092f6d3d",
   "report.md": "sha256:bc1c261ee8d4d11fd3218fd7bb4c8d19ea2514051f6624a4f1a0195d0053aab3",
   "result.blend": "sha256:d1165eff7dc1964f119b9f637b4d011689556c96d7a05270622096dda3d468f6",
   "rubric.json": "sha256:46a0664d5e034d2e0467ef5f09c18ddf8431e32e0cd10b7bfdcf601857229be1",
@@ -102,8 +102,8 @@
   "code_snapshots/before_user_prompt_005/renders/rear.png": "sha256:dd48c66b4ab6479197f1f837265c88d0e5a8391346cda5e31fb1bf4f7734e713",
   "code_snapshots/before_user_prompt_005/renders/structure.png": "sha256:8769a0292d7754945b8e3b549d53dfedc132767aa840d4ac1a16c2b1664c427d",
   "comparison/report.md": "sha256:2442884142be005bbf68645cd1b9d7e22f3b130c20fd63bfee99229ee7700a4e",
-  "comparison/review_note.md": "sha256:d32b47e6314ed8d92294d778deb55548c186289facb8aab105bd48c41e27f899",
-  "comparison/scores.json": "sha256:0077b65f9b650be7732833a475df43a7c45688447da9fdb6d8db92f063451e79",
+  "comparison/review_note.md": "sha256:e20b734a735f4587e359667d61e7a3c07bcf270485d22be163ab3d6189f9289d",
+  "comparison/scores.json": "sha256:bacdb1f5881179b98e2a3d19f1b9f84b36211f97fcfb1477c577ad12f1e1f6a9",
   "comparison/round_001_after/execution.log": "sha256:9d075cda0a80e3bf531ec450b95e16d95dfdfcf34bc6bff154c88ecfce882ab1",
   "comparison/round_001_after/solution.py": "sha256:232c491f40816fe49b1f5147227d3042135a64bc0f49496305f85c9b659f5396",
   "comparison/round_001_after/renders/detail.png": "sha256:0cfa6aa7635f698437327cd5908a099c5a5f1864f14d00ccf86d3f75bb3b0e81",
@@ -179,5 +179,5 @@
   "renders/main.png": "sha256:c2840aec192037a585498b281b8a7494093415b1aeb61a109db9a88e87af04f1",
   "renders/structure.png": "sha256:e61d9a5c5635a4537e7aec068fbdbec0ed782e4d3de594b7b5078acf9f7e0174"
  },
- "generated_at": "2026-12-13T11:39:11+08:00"
+ "generated_at": "2026-12-13T11:40:56+08:00"
 }

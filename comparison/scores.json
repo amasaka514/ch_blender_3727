@@ -23,7 +23,7 @@
     "agent": "codex",
     "note": "模型自评，非人工验收。以工程只读检查、脚本、日志及渲染图为据。"
    },
-   "reviewed_at": "2026-12-13T11:32:58+08:00",
+   "reviewed_at": "2026-12-13T11:40:04+08:00",
    "criteria": [
     {
      "criterion_id": "required_content",
@@ -725,38 +725,50 @@
      "weight": 3,
      "critical": true,
      "baseline_score": 0,
-     "final_score": 0,
+     "final_score": 100,
      "evidence": [
       {
-       "path": "comparison/verification/baseline.txt",
-       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（check.py）"
-      },
-      {
-       "path": "comparison/verification/baseline-audit.txt",
-       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（audit.py）"
-      },
-      {
-       "path": "baseline/solution.py",
-       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun"
-      },
-      {
-       "path": "comparison/verification/final.txt",
-       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（check.py）"
-      },
-      {
-       "path": "comparison/verification/final-audit.txt",
-       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（audit.py）"
+       "path": "baseline/execution.log",
+       "locator": "仅记录基线原始运行，未提供两次独立复跑对照"
       },
       {
        "path": "solution.py",
-       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun"
+       "locator": "第5–8行固定种子、相对输出路径和空场景，第601行起灯光相机与渲染"
       },
       {
-       "path": "qc.json",
-       "locator": "automatic_checks.independent_rerun"
+       "path": "comparison/verification/rerun_compare.md",
+       "locator": "复跑1、2的目录、版本与对比"
+      },
+      {
+       "path": "comparison/verification/describe.py",
+       "locator": "对象类型、父级、位置、尺寸、材质名、相机与场景设置"
+      },
+      {
+       "path": "comparison/verification/imgdiff.py",
+       "locator": "从首通道开始每97像素抽样，均差保留六位小数"
+      },
+      {
+       "path": "comparison/verification/desc_delivery.json",
+       "locator": "objects（含Sun）、materials、collections、cameras、scene、blender"
+      },
+      {
+       "path": "comparison/verification/desc_rr1.json",
+       "locator": "objects（含Sun）、materials、collections、cameras、scene、blender"
+      },
+      {
+       "path": "comparison/verification/desc_rr2.json",
+       "locator": "objects（含Sun）、materials、collections、cameras、scene、blender"
+      },
+      {
+       "path": "comparison/verification/imgdiff_rr1.json",
+       "locator": "sampled_values、mean_abs_diff、max_abs_diff"
+      },
+      {
+       "path": "comparison/verification/imgdiff_rr2.json",
+       "locator": "sampled_values、mean_abs_diff、max_abs_diff"
       }
      ],
-     "reason": "基线未见独立复跑记录。终版记录证明一次换目录零退出并生成工程及八图，未提供两个新目录分别生成后与交付版的层级、材质及主图叠合对比。按缺乏必要证据计零，不能据此断言运行失败。"
+     "reason": "基线未提供两次独立复跑对照，按缺证计0。终版以脚本所在目录输出，在两个新目录用 Blender 5.0.0 分别从空场景复跑。三份工程描述除路径外一致，含七类内容及灯光在内的3188个对象类型、父级、位置和尺寸一致，33个材质名、7个集合、相机焦距及渲染设置一致。两张复跑主图各抽取85510个红通道值，与交付图平均绝对差分别为0.000001和0.000000（六位小数），最大均为0.003922。未见可辨变化，符合“工程结构及画面一致，仅有采样或数值舍入差异”。"
     }
    ],
    "dimension_totals": {
@@ -799,13 +811,13 @@
      "weight": 10,
      "baseline": 7.0,
      "baseline_ratio": 0.7,
-     "final": 7.0,
-     "final_ratio": 0.7
+     "final": 10.0,
+     "final_ratio": 1.0
     }
    },
    "baseline_total": 85.75,
-   "final_total": 92.25,
-   "delta": 6.5
+   "final_total": 95.25,
+   "delta": 9.5
   }
  ],
  "thresholds": {
