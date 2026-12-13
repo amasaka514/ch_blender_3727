@@ -23,7 +23,7 @@
     "agent": "miyu",
     "note": "由模型看图自评，不是真人评分"
    },
-   "reviewed_at": "2026-12-13T11:21:16+08:00",
+   "reviewed_at": "2026-12-13T11:26:09+08:00",
    "criteria": [
     {
      "criterion_id": "required_content",
@@ -445,7 +445,7 @@
      "weight": 3,
      "critical": true,
      "baseline_score": 50,
-     "final_score": 50,
+     "final_score": 100,
      "evidence": [
       {
        "path": "baseline/renders/main.png",
@@ -460,12 +460,12 @@
        "locator": "逐轮前后对比"
       }
      ],
-     "reason": "基线未做独立复跑；最终版的独立复跑尚未完成。"
+     "reason": "基线未做独立复跑；最终版换到另一个目录独立复跑成功，退出码 0。"
     }
    ],
    "baseline_total": 69.0,
-   "final_total": 76.75,
-   "delta": 7.75,
+   "final_total": 78.25,
+   "delta": 9.25,
    "dimension_totals": {
     "requirement_fit": {
      "weight": 22,
@@ -500,8 +500,8 @@
     "code_reproducibility": {
      "weight": 10,
      "baseline": 8.5,
-     "final": 8.5,
-     "final_ratio": 0.85
+     "final": 10.0,
+     "final_ratio": 1.0
     }
    }
   }

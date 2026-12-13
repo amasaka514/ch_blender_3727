@@ -80,6 +80,6 @@
 
 ## 自评结论
 
-按 rubric.json 逐项自评（评分者为模型）：基线 69.0 分，最终版 76.75 分，净分差 7.75 分。任务的达标线是最终版不低于 85 分、需求符合度/材质/灯光三个维度各不低于 80%、净分差不低于 15。自评未达到这一达标线，所以本包目前不作为最终交付，需要继续改进。
+按 rubric.json 逐项自评（评分者为模型）：基线 69.0 分，最终版 78.25 分，净分差 9.25 分。任务的达标线是最终版不低于 85 分、需求符合度/材质/灯光三个维度各不低于 80%、净分差不低于 15。自评未达到这一达标线，所以本包目前不作为最终交付，需要继续改进。
 
-各维度最终版得分（得分/权重）：requirement_fit 20.5/22；geometry_modeling 11.75/18；material_realism 13.25/18；lighting_composition 15.25/22；engineering_editability 7.5/10；code_reproducibility 8.5/10
+各维度最终版得分（得分/权重）：requirement_fit 20.5/22；geometry_modeling 11.75/18；material_realism 13.25/18；lighting_composition 15.25/22；engineering_editability 7.5/10；code_reproducibility 10.0/10
