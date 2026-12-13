@@ -1,0 +1,12 @@
+{
+ "image_a": "E:/Orca/work-earn/earn/clawhunt-3727/package/ch_blender_3727/renders/main.png",
+ "image_b": "D:/hermes/cache/scratch/rr2/renders/main.png",
+ "size": [
+  3840,
+  2160
+ ],
+ "sampled_values": 85510,
+ "mean_abs_diff": 0.0,
+ "max_abs_diff": 0.003922,
+ "share_diff_over_0.05": 0.0
+}

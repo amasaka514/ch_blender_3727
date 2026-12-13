@@ -33,11 +33,22 @@
    "check": "independent_rerun",
    "result": "pass",
    "evidence": "换目录复跑退出码 0，生成工程文件和 8 张渲染图"
+  },
+  {
+   "check": "independent_rerun_twice_compare",
+   "result": "pass",
+   "evidence": "comparison/verification/rerun_compare.md：两次换目录复跑的对象、材质、集合、多边形数和相机与交付版一致"
+  },
+  {
+   "check": "review_by_task_model",
+   "result": "pass",
+   "evidence": "comparison/scores.json、review_note.md：GPT-6.3-Astra 按 rubric.json 逐项评分，脚本输出在 comparison/verification"
   }
  ],
  "issues": [
-  "模型自评未达到任务达标线：总分、三个维度的比例和相对基线的净分差都未达到，见 comparison/scores.json。",
-  "comparison/scores.json 的评分者是模型，不是真人。",
+  "评分由 GPT-6.3-Astra 按 rubric.json 完成（见 comparison/scores.json 和 review_note.md）：最终版的总分和三个维度的比例已达到达标线，相对基线的净分差未达到 15 分。",
+  "comparison/scores.json 的评分者是模型（GPT-6.3-Astra），不是真人，也不代表需求方的质检结论。",
+  "第 8、5、19 项在评分说明里被标为仍待复核（车窗与光伏的材质、车灯零面积面、独立复跑对比）；其中独立复跑对比已补做，见 comparison/verification/rerun_compare.md。",
   "加密分卷、age 密文尚未生成，需中标后取得订单编号和公钥。",
   "完整对话的原始记录（rollout .jsonl）只放在加密交付包里，没有放进公开仓库；公开仓库里是整理版 transcript.md。"
  ],
@@ -78,6 +89,6 @@
    "summary": "发现一个小问题，额外修改第6轮：车尾导流翼的结构不对，参考可商用参考图，重新修改。"
   }
  ],
- "final_quality_status": "self_assessed_below_threshold",
- "generated_at": "2026-12-13T11:26:18+08:00"
+ "final_quality_status": "self_review_by_task_model_total_and_dimensions_met_delta_not_met",
+ "generated_at": "2026-12-13T11:39:11+08:00"
 }

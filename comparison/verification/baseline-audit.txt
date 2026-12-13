@@ -1,0 +1,22 @@
+00:00.297  blend            | Read blend: "E:\Orca\work-earn\earn\clawhunt-3727\package\ch_blender_3727\baseline\result.blend"
+imports ['import bpy as b, os, random, math', 'from math import *', 'from mathutils import Vector']
+calls ['(Vector(T) - Vector(p)).to_track_quat', "(Vector(T) - Vector(p)).to_track_quat('-Z', 'Y').to_euler", 'F.append', 'F.extend', 'R', 'V.extend', 'Vector', 'Vector((0.54, 0.65, -0.92)).to_track_quat', "Vector((0.54, 0.65, -0.92)).to_track_quat('-Z', 'Y').to_euler", 'abs', 'any', 'arch', 'assembly', 'b.data.cameras.new', 'b.data.collections.new', 'b.data.curves.new', 'b.data.lights.new', 'b.data.materials.new', 'b.data.meshes.new', 'b.data.objects.new', 'b.data.worlds.new', 'b.ops.render.render', 'b.ops.wm.read_factory_settings', 'b.ops.wm.save_as_mainfile', 'batch', 'beam', 'belt', 'box', 'cabin', 'camera', 'car', 'clusters.append', 'col.objects.link', 'cos', 'cube', 'curve', 'd.from_pydata', 'd.materials.append', 'd.splines.new', 'd.update', 'enumerate', 'foliage', 'globals', 'globals().get', 'group', 'idx.extend', 'int', 'l.bezier_points.add', 'l.points.add', 'label', 'len', 'link', 'list', 'loft', 'mat', 'max', 'mesh', 'min', 'msg.startswith', 'n.get', 'n.new', 'o.data.materials.append', 'o.data.polygons.foreach_set', 'o.modifiers.new', 'os.makedirs', 'os.path.abspath', 'os.path.dirname', 'panel', 'pref.get_devices', 'print', 'put', 'radians', 'random.randint', 'random.seed', 'range', 'reversed', 'rgb', 'rings.append', 'rod', 'roof', 'round', 's.collection.children.link', 'set', 'sin', 'sorted', 'sqrt', 'sum', 't.links.new', 't.nodes.get', 't.nodes.new', 'tuple', 'v.to_track_quat', "v.to_track_quat('Z', 'Y').to_euler", 'wheel', 'width', 'zip']
+drivers []
+Truss 00 [(0.18, 'Pier'), (0.6, 'Base shoe'), (0.7, 'Anchor'), (0.7, 'Anchor.001')]
+Truss 01 [(0.18, 'Pier.001'), (0.6, 'Base shoe.001'), (0.7, 'Anchor.004'), (0.7, 'Anchor.005')]
+Truss 02 [(0.18, 'Pier.002'), (0.6, 'Base shoe.002'), (0.7, 'Anchor.008'), (0.7, 'Anchor.009')]
+Truss 03 [(0.18, 'Pier.003'), (0.6, 'Base shoe.003'), (0.7, 'Anchor.012'), (0.7, 'Anchor.013')]
+DC terminal 01 [(0.18, 'Bollard base'), (0.18, 'Bollard base.001'), (0.18, 'Foot'), (0.23, 'Guard')]
+DC terminal 02 [(0.18, 'Bollard base.002'), (0.18, 'Bollard base.003'), (0.18, 'Foot.001'), (0.23, 'Guard.002')]
+DC terminal 03 [(0.18, 'Bollard base.004'), (0.18, 'Bollard base.005'), (0.18, 'Foot.002'), (0.23, 'Guard.004')]
+DC terminal 04 [(0.18, 'Bollard base.006'), (0.18, 'Bollard base.007'), (0.18, 'Foot.003'), (0.23, 'Guard.006')]
+DC terminal 05 [(0.18, 'Bollard base.008'), (0.18, 'Bollard base.009'), (0.18, 'Foot.004'), (0.23, 'Guard.008')]
+DC terminal 06 [(0.18, 'Bollard base.010'), (0.18, 'Bollard base.011'), (0.18, 'Foot.005'), (0.23, 'Guard.010')]
+Service instructions [(0.18, 'Stand'), (0.18, 'Stand.001'), (0.865, 'Instructions'), (0.95579, 'Lettering Tap again and return plug')]
+Power distribution [(0.18, 'Plinth'), (0.4, 'Switchboard'), (0.425, 'Door'), (0.425, 'Door.001')]
+Garden 00 [(-0.122983, 'Hedges'), (0.0, 'Bed'), (0.0, 'Curb'), (0.0, 'Curb.001')]
+Garden 01 [(-0.085851, 'Hedges.001'), (0.0, 'Bed.001'), (0.0, 'Curb.002'), (0.0, 'Curb.003')]
+Garden 02 [(-0.065873, 'Hedges.002'), (0.0, 'Bed.002'), (0.0, 'Curb.004'), (0.0, 'Curb.005')]
+Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 11:06:54)
+
+Blender quit

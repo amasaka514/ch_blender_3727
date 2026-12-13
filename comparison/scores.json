@@ -18,58 +18,106 @@
    "review_type": "self",
    "reviewer": {
     "type": "model",
-    "provider": "zai (via Hermes)",
-    "model": "mistral/zai-glm-5-4",
-    "agent": "miyu",
-    "note": "由模型看图自评，不是真人评分"
+    "provider": "openai",
+    "model": "gpt-6.3-astra",
+    "agent": "codex",
+    "note": "模型自评，非人工验收。以工程只读检查、脚本、日志及渲染图为据。"
    },
-   "reviewed_at": "2026-12-13T11:26:09+08:00",
+   "reviewed_at": "2026-12-13T11:32:58+08:00",
    "criteria": [
     {
      "criterion_id": "required_content",
      "dimension": "requirement_fit",
      "weight": 11,
      "critical": true,
-     "baseline_score": 75,
+     "baseline_score": 100,
      "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "root DC terminal、Solar string、Parking、text、Switchboard、Garden（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "root DC terminal、Solar string、Parking、text、Switchboard、Garden"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "root DC terminal、Solar string、Parking、text、Switchboard、Garden（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "solution.py",
+       "locator": "root DC terminal、Solar string、Parking、text、Switchboard、Garden"
       }
      ],
-     "reason": "基线七类内容齐全，但充电枪线悬空、未接入车口；最终版枪线连续插入车口，说明牌每桩一块。"
+     "reason": "两版均有六桩、分格光伏棚、六格标线、一辆车、操作牌、带门百叶的配电箱和绿化带。02桩线下垂后接左后车口，基线有接口块和插头，终版有凹槽和翻盖。牌文均含停车、连接、启动、结束四步。"
     },
     {
      "criterion_id": "physical_surroundings",
      "dimension": "requirement_fit",
      "weight": 6,
      "critical": true,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "world、Road base、Broadleaf、Office、Masonry（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "world、Road base、Broadleaf、Office、Masonry"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "world、Road base、Broadleaf、Office、Masonry（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "solution.py",
+       "locator": "world、Road base、Broadleaf、Office、Masonry"
       }
      ],
-     "reason": "两版都有实体道路、绿化、行道树和远景楼群，未用环境贴图；远景楼群仍较简化，两版相同。"
+     "reason": "两版道路底板延伸至±110米，近树后方有约11米进深的楼体。主图和斜俯图中树楼遮挡随视角改变，地面连续。世界使用程序天空，无环境替景。"
     },
     {
      "criterion_id": "original_static_scene",
@@ -80,19 +128,55 @@
      "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "text、external、drivers、calls（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "comparison/verification/baseline-audit.txt",
+       "locator": "text、external、drivers、calls（audit.py）"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "text、external、drivers、calls"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "text、external、drivers、calls（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "comparison/verification/final-audit.txt",
+       "locator": "text、external、drivers、calls（audit.py）"
+      },
+      {
+       "path": "solution.py",
+       "locator": "text、external、drivers、calls"
+      },
+      {
+       "path": "references/ref1_solar_ev_charging_station.jpg",
+       "locator": "车身和棚沿标识"
+      },
+      {
+       "path": "references/ref2_solar_canopy_parking.jpg",
+       "locator": "车身和棚沿标识"
       }
      ],
-     "reason": "两版均无人物、无动画，招牌文字为自拟的 VOLT / GROVE，无真实品牌。"
+     "reason": "两版四组均未见违规。无人或人像，无动作或驱动，无随帧变化逻辑。棚沿为自拟 VOLT / GROVE，车身无可辨品牌或参考车牌。终版切换舱盖状态用于不同静帧。"
     },
     {
      "criterion_id": "contact",
@@ -100,22 +184,50 @@
      "weight": 6,
      "critical": true,
      "baseline_score": 50,
-     "final_score": 75,
+     "final_score": 100,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "cross DC power lead、Liquid cooled、Cantilever，bounds Tyre、EV coating，audit 根节点最低点（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "comparison/verification/baseline-audit.txt",
+       "locator": "cross DC power lead、Liquid cooled、Cantilever，bounds Tyre、EV coating，audit 根节点最低点（audit.py）"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "cross DC power lead、Liquid cooled、Cantilever，bounds Tyre、EV coating，audit 根节点最低点"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "cross DC power lead、Liquid cooled、Cantilever，bounds Tyre、EV coating，audit 根节点最低点（check.py）"
+      },
+      {
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "comparison/verification/final-audit.txt",
+       "locator": "cross DC power lead、Liquid cooled、Cantilever，bounds Tyre、EV coating，audit 根节点最低点（audit.py）"
+      },
+      {
+       "path": "solution.py",
+       "locator": "cross DC power lead、Liquid cooled、Cantilever，bounds Tyre、EV coating，audit 根节点最低点"
       }
      ],
-     "reason": "基线绿篱与充电桩、立柱有穿插嫌疑，小物件接触阴影弱；最终版做了穿插审计，枪头与插座端面接触，但画面中仍有接触不清晰处。"
+     "reason": "两版轮胎最低点与车位面均为0.002米，六桩、箱牌支点在岛面0.18米，花床落地。基线第1、3、5条线穿过柱墩与木柱，柱头和斜撑穿入悬臂梁，计第4、3组。终版线仅交叠接头，柱帽和斜撑按梁底斜面收口，车辆净空充足，未检出这两组非设计碰撞。"
     },
     {
      "criterion_id": "mesh_integrity",
@@ -126,42 +238,82 @@
      "final_score": 75,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "summary、suspect 04、audit area Optic（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "path": "comparison/verification/baseline-audit.txt",
+       "locator": "summary、suspect 04、audit area Optic（audit.py）"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "baseline/solution.py",
+       "locator": "summary、suspect 04、audit area Optic"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "summary、suspect 04、audit area Optic（check.py）"
+      },
+      {
+       "path": "comparison/verification/final-audit.txt",
+       "locator": "summary、suspect 04、audit area Optic（audit.py）"
+      },
+      {
+       "path": "solution.py",
+       "locator": "summary、suspect 04、audit area Optic"
       }
      ],
-     "reason": "画面未见明显破面或翻转法线；未逐个网格检查。"
+     "reason": "两版各计车辆一组。基线封闭车身与玻璃有向体积约为−5.59和−2.09，法线内翻。终版已纠正，但求值后 Optic.001、.002、.004 等仍有零面积面。未把开放标线、叶片、密封条及仅面积很小的面计作破面。"
     },
     {
      "criterion_id": "construction_detail",
      "dimension": "geometry_modeling",
      "weight": 7,
      "critical": false,
-     "baseline_score": 25,
-     "final_score": 50,
+     "baseline_score": 50,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "bounds Door gap、Tyre、Holster、Knee brace、Frame、Stand、Guide surround、Foot plate（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "bounds Door gap、Tyre、Holster、Knee brace、Frame、Stand、Guide surround、Foot plate"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "bounds Door gap、Tyre、Holster、Knee brace、Frame、Stand、Guide surround、Foot plate（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "solution.py",
+       "locator": "bounds Door gap、Tyre、Holster、Knee brace、Frame、Stand、Guide surround、Foot plate"
       }
      ],
-     "reason": "基线雨棚是薄板、光伏是平面贴图、无任何线缆；最终版棚下增加了桁架、檩条和灯，但主视图与俯视图中仍看不到支撑结构和线缆导管，光伏板仍是平铺。"
+     "reason": "基线车有轮拱、窗框、门缝和封底，棚有梁柱、边框和分板。部分线穿柱，说明牌仅板面加支杆，缺边框，桩和箱牌两组不计。终版保留车棚细节，六桩有操作面、枪座和下垂线，牌有包边、支杆及脚板，箱有基座、门框和顶盖，背面有实体厚度。"
     },
     {
      "criterion_id": "new_condition",
@@ -172,19 +324,47 @@
      "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "mat Pearl frost、Rubber、Ceramic white、Road marking（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "mat Pearl frost、Rubber、Ceramic white、Road marking"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "mat Pearl frost、Rubber、Ceramic white、Road marking（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "solution.py",
+       "locator": "mat Pearl frost、Rubber、Ceramic white、Road marking"
       }
      ],
-     "reason": "两版都是崭新外观，没有锈蚀、破损或污迹。"
+     "reason": "两版车漆完整、胎面均黑，桩箱牌边角干净，棚框和蓝色光伏板无锈斑破损，白线连续、花坛边缘清晰。四组未见明显旧化。"
     },
     {
      "criterion_id": "surface_response",
@@ -192,206 +372,282 @@
      "weight": 7,
      "critical": false,
      "baseline_score": 50,
-     "final_score": 75,
+     "final_score": 50,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "mat Pearl frost、Rubber、Solar control glazing、Silicon、Display glass，bounds Cell contacts（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "mat Pearl frost、Rubber、Solar control glazing、Silicon、Display glass，bounds Cell contacts"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "mat Pearl frost、Rubber、Solar control glazing、Silicon、Display glass，bounds Cell contacts（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "solution.py",
+       "locator": "mat Pearl frost、Rubber、Solar control glazing、Silicon、Display glass，bounds Cell contacts"
       }
      ],
-     "reason": "基线车漆反射弱、玻璃是平色；最终版车漆、枪体塑料、线缆橡胶和指示灯的反射与粗糙度有区分，远景玻璃仍平。"
+     "reason": "两版车漆有亮暗渐变和环境反光，轮胎粗糙度0.63，桩壳有柔亮涂层，深色屏面粗糙度0.16且有反光，计1、4组。车窗透射权重0，前挡看不进车内。光伏为硅板上铺导线，未见玻璃下的电池片，2、3组不计。"
     },
     {
      "criterion_id": "large_surfaces",
      "dimension": "material_realism",
      "weight": 6,
      "critical": false,
-     "baseline_score": 50,
-     "final_score": 50,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "mat Granite asphalt、Resin paving、Road marking、Leaf、Stone cladding，bounds Masonry（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "baseline/solution.py",
+       "locator": "mat Granite asphalt、Resin paving、Road marking、Leaf、Stone cladding，bounds Masonry"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "mat Granite asphalt、Resin paving、Road marking、Leaf、Stone cladding，bounds Masonry（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/structure.png",
+       "locator": "俯视棚顶及场地四周"
+      },
+      {
+       "path": "solution.py",
+       "locator": "mat Granite asphalt、Resin paving、Road marking、Leaf、Stone cladding，bounds Masonry"
       }
      ],
-     "reason": "沥青和车位漆面干净均匀，缺少尺度合适的细节；远景楼群是平面网格，两版相同。"
+     "reason": "两版路面有细颗粒和凹凸，车位涂层与独立白漆分区清楚，叶片有多档黄绿及阴影，办公楼有石材、窗带和不同层高总量，树冠大小有变化。四组符合。"
     },
     {
      "criterion_id": "exposure",
      "dimension": "lighting_composition",
      "weight": 6,
      "critical": true,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "scene 曝光、world（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/renders/detail.png",
+       "locator": "02桩至车左后接口"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "scene 曝光、world（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "renders/detail.png",
+       "locator": "02桩至车左后接口"
       }
      ],
-     "reason": "两版都没有过曝或欠曝，未靠视图曝光提亮。"
+     "reason": "两版曝光均为0，白色桩壳边缘及车头有渐变，暗部仍能辨出屏幕、格栅和防撞柱，楼顶与天空边界可辨，未见成片剪切。"
     },
     {
      "criterion_id": "noise",
      "dimension": "lighting_composition",
      "weight": 5,
      "critical": true,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "scene CYCLES、mat Granite asphalt、Precast（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "scene CYCLES、mat Granite asphalt、Precast（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
-      },
-      {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       }
      ],
-     "reason": "两版画面干净，未见明显噪点或降噪涂抹。"
+     "reason": "基线24采样、终版48采样，均降噪。原尺寸抽看天空与楼顶、棚下阴影、车窗漆面、桩地并放大疑点，未见可确认的随机亮斑或涂抹。地面和基座斑纹对应程序噪声与凹凸，不扣分。"
     },
     {
      "criterion_id": "daylight",
      "dimension": "lighting_composition",
      "weight": 5,
      "critical": false,
-     "baseline_score": 50,
-     "final_score": 50,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "world Sun、scene（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "world Sun、scene（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
-      },
-      {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       }
      ],
-     "reason": "两版光线都偏平、方向不明显，雨棚下方与露天区域亮度接近，棚下投影很弱。"
+     "reason": "两版日间亮度自然，阳光投向正X、正Y下方，柱与车辆阴影方向一致。棚下仍有柔和亮部和轮底接触影，前路、中景蓝棚与浅色远楼分层清楚。"
     },
     {
      "criterion_id": "composition",
      "dimension": "lighting_composition",
      "weight": 6,
      "critical": false,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "scene main PERSP 38（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "scene main PERSP 38（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
-      },
-      {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       }
      ],
-     "reason": "主视图能完整展示充电站；补充视角中有一张是从雨棚上方俯视，看不到棚下结构。"
+     "reason": "两版均为38毫米透视。完整棚沿下六桩可数，02桩黑线绕过黄柱接到车侧，汽车与桩列无意外裁断，边缘未见明显拉伸。"
     },
     {
      "criterion_id": "separate_parts",
      "dimension": "engineering_editability",
      "weight": 4,
      "critical": true,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "root DC terminal、Aurora touring EV、Truss、Solar string、Power distribution、Garden，bounds Tyre、Roof deck（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
-      },
-      {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "comparison/verification/final.txt",
+       "locator": "root DC terminal、Aurora touring EV、Truss、Solar string、Power distribution、Garden，bounds Tyre、Roof deck（check.py）"
       }
      ],
-     "reason": "代码按对象建件并设置父子层级，未在 Blender 里逐件选取验证。"
+     "reason": "两版六桩各有独立根，线与机壳分件。车辆另有根，轮胎和车身分件。棚架、棚板和光伏串分开，牌、箱、花坛分别成组。共享网格仍有独立对象变换。"
     },
     {
      "criterion_id": "organization",
      "dimension": "engineering_editability",
      "weight": 3,
      "critical": false,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "root、bounds、mat、audit DC terminal（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "path": "comparison/verification/baseline-audit.txt",
+       "locator": "root、bounds、mat、audit DC terminal（audit.py）"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "baseline/solution.py",
+       "locator": "root、bounds、mat、audit DC terminal"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "root、bounds、mat、audit DC terminal（check.py）"
+      },
+      {
+       "path": "comparison/verification/final-audit.txt",
+       "locator": "root、bounds、mat、audit DC terminal（audit.py）"
+      },
+      {
+       "path": "solution.py",
+       "locator": "root、bounds、mat、audit DC terminal"
       }
      ],
-     "reason": "对象、集合和材质有命名和编号，未逐项核对。"
+     "reason": "两版集合按场地、棚架、设备、车辆等命名，材质标明用途，六桩及光伏串有编号，同名零件有唯一数字后缀。车、各桩、箱和牌均有整件父节点。"
     },
     {
      "criterion_id": "transform_efficiency",
      "dimension": "engineering_editability",
      "weight": 3,
      "critical": false,
-     "baseline_score": 75,
-     "final_score": 75,
+     "baseline_score": 100,
+     "final_score": 100,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "scale、negative、bounds Crown instance、Hedges、Cell contacts（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
-      },
-      {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "comparison/verification/final.txt",
+       "locator": "scale、negative、bounds Crown instance、Hedges、Cell contacts（check.py）"
       }
      ],
-     "reason": "重复构件使用了实例或合并，未逐项核对缩放。"
+     "reason": "两版逐轴偏差超过0.001的对象和负缩放均为零。树冠复用网格，绿篱叶片及光伏栅线批量合并。"
     },
     {
      "criterion_id": "first_run",
@@ -402,19 +658,31 @@
      "final_score": 100,
      "evidence": [
       {
+       "path": "comparison/verification/baseline.txt",
+       "locator": "scene、Blender 5.0.0、两日志首尾与 Saved（check.py）"
+      },
+      {
        "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
+      },
+      {
+       "path": "baseline/execution.log",
+       "locator": "命令、Saved、版本、退出和耗时"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "scene、Blender 5.0.0、两日志首尾与 Saved（check.py）"
       },
       {
        "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "locator": "前景车位、中部六桩、棚面及楼树"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "execution.log",
+       "locator": "命令、Saved、版本、退出和耗时"
       }
      ],
-     "reason": "两版都在 Blender 5.0.0 后台从空场景一次生成工程和渲染，日志在包内。"
+     "reason": "两日志均有后台空场景命令、工程及主图保存记录、版本和退出码0，耗时分别32.1426408秒和495.524秒。工程和主图可读，尺寸分别为1920×1080和3840×2160。"
     },
     {
      "criterion_id": "compliant_build",
@@ -425,85 +693,119 @@
      "final_score": 100,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "external、imports、calls，脚本1–75行及各组生成函数（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "path": "comparison/verification/baseline-audit.txt",
+       "locator": "external、imports、calls，脚本1–75行及各组生成函数（audit.py）"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "baseline/solution.py",
+       "locator": "external、imports、calls，脚本1–75行及各组生成函数"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "external、imports、calls，脚本1–75行及各组生成函数（check.py）"
+      },
+      {
+       "path": "comparison/verification/final-audit.txt",
+       "locator": "external、imports、calls，脚本1–75行及各组生成函数（audit.py）"
+      },
+      {
+       "path": "solution.py",
+       "locator": "external、imports、calls，脚本1–75行及各组生成函数"
       }
      ],
-     "reason": "两版都由自写 bpy 代码从空场景生成，未导入成品模型或 .blend。"
+     "reason": "两版均以 use_empty=True 清场，网格、曲线、文字和程序材质可追踪至自写函数。只使用随附库，未见外部图像、链接工程、模型导入或下载调用。"
     },
     {
      "criterion_id": "independent_rerun",
      "dimension": "code_reproducibility",
      "weight": 3,
      "critical": true,
-     "baseline_score": 50,
-     "final_score": 100,
+     "baseline_score": 0,
+     "final_score": 0,
      "evidence": [
       {
-       "path": "baseline/renders/main.png",
-       "locator": "基线主视图"
+       "path": "comparison/verification/baseline.txt",
+       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（check.py）"
       },
       {
-       "path": "renders/main.png",
-       "locator": "最终版主视图"
+       "path": "comparison/verification/baseline-audit.txt",
+       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（audit.py）"
       },
       {
-       "path": "comparison/report.md",
-       "locator": "逐轮前后对比"
+       "path": "baseline/solution.py",
+       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun"
+      },
+      {
+       "path": "comparison/verification/final.txt",
+       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（check.py）"
+      },
+      {
+       "path": "comparison/verification/final-audit.txt",
+       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun（audit.py）"
+      },
+      {
+       "path": "solution.py",
+       "locator": "脚本第6行相对路径，qc automatic_checks.independent_rerun"
+      },
+      {
+       "path": "qc.json",
+       "locator": "automatic_checks.independent_rerun"
       }
      ],
-     "reason": "基线未做独立复跑；最终版换到另一个目录独立复跑成功，退出码 0。"
+     "reason": "基线未见独立复跑记录。终版记录证明一次换目录零退出并生成工程及八图，未提供两个新目录分别生成后与交付版的层级、材质及主图叠合对比。按缺乏必要证据计零，不能据此断言运行失败。"
     }
    ],
-   "baseline_total": 69.0,
-   "final_total": 78.25,
-   "delta": 9.25,
    "dimension_totals": {
     "requirement_fit": {
      "weight": 22,
-     "baseline": 17.75,
-     "final": 20.5,
-     "final_ratio": 0.932
+     "baseline": 22.0,
+     "baseline_ratio": 1.0,
+     "final": 22.0,
+     "final_ratio": 1.0
     },
     "geometry_modeling": {
      "weight": 18,
-     "baseline": 8.5,
-     "final": 11.75,
-     "final_ratio": 0.653
+     "baseline": 10.25,
+     "baseline_ratio": 0.56944444,
+     "final": 16.75,
+     "final_ratio": 0.93055556
     },
     "material_realism": {
      "weight": 18,
-     "baseline": 11.5,
-     "final": 13.25,
-     "final_ratio": 0.736
+     "baseline": 14.5,
+     "baseline_ratio": 0.80555556,
+     "final": 14.5,
+     "final_ratio": 0.80555556
     },
     "lighting_composition": {
      "weight": 22,
-     "baseline": 15.25,
-     "final": 15.25,
-     "final_ratio": 0.693
+     "baseline": 22.0,
+     "baseline_ratio": 1.0,
+     "final": 22.0,
+     "final_ratio": 1.0
     },
     "engineering_editability": {
      "weight": 10,
-     "baseline": 7.5,
-     "final": 7.5,
-     "final_ratio": 0.75
+     "baseline": 10.0,
+     "baseline_ratio": 1.0,
+     "final": 10.0,
+     "final_ratio": 1.0
     },
     "code_reproducibility": {
      "weight": 10,
-     "baseline": 8.5,
-     "final": 10.0,
-     "final_ratio": 1.0
+     "baseline": 7.0,
+     "baseline_ratio": 0.7,
+     "final": 7.0,
+     "final_ratio": 0.7
     }
-   }
+   },
+   "baseline_total": 85.75,
+   "final_total": 92.25,
+   "delta": 6.5
   }
  ],
  "thresholds": {
