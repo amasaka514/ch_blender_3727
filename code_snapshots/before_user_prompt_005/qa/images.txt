@@ -1,0 +1,7 @@
+closed.png 1920x1080
+connection.png 1920x1080
+detail.png 1920x1080
+equipment.png 1920x1080
+main.png 1920x1080
+rear.png 1920x1080
+structure.png 1920x1080

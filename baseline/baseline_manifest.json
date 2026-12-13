@@ -1,0 +1,35 @@
+{
+ "frozen_at": "2026-12-13 10:12:15",
+ "files": {
+  "execution.log": {
+   "sha256": "9de6dcc21b75765fb646fea2a8e00fdc9f07c9f0e4a1c9e1e551687421798510",
+   "bytes": 1256,
+   "mtime": "2026-12-13 10:11:44"
+  },
+  "result.blend": {
+   "sha256": "9dd329e06faf0f1aee3ecc73e43fa021ba7af3650d401bf32a8ec7566c37569c",
+   "bytes": 10318845,
+   "mtime": "2026-12-13 10:11:13"
+  },
+  "solution.py": {
+   "sha256": "c5d648ca8399706fcf84cb678a7dd420bd1c0d21c2e95ce3bf10f028c406b351",
+   "bytes": 19230,
+   "mtime": "2026-12-13 10:11:12"
+  },
+  "renders/detail.png": {
+   "sha256": "77bfd3a1011059a77d7391552a73b94fa49553d8f6c646d9a37a4a17859dade4",
+   "bytes": 3119304,
+   "mtime": "2026-12-13 10:11:44"
+  },
+  "renders/main.png": {
+   "sha256": "b99ed3847c5b65152129d8e28e6d3ff29541da65cadbcc10c1269540a58a6044",
+   "bytes": 3997712,
+   "mtime": "2026-12-13 10:11:23"
+  },
+  "renders/structure.png": {
+   "sha256": "05fce7fd64c6fcb124701f7399f5cc99a2cb9985d938ac8221789c094649fe9e",
+   "bytes": 4686508,
+   "mtime": "2026-12-13 10:11:33"
+  }
+ }
+}

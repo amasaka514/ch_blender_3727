@@ -1,0 +1,332 @@
+import bpy as b, os, random, math
+from math import *
+from mathutils import Vector
+R=random.uniform
+random.seed(3727)
+root=os.path.dirname(os.path.abspath(__file__))
+os.makedirs(root+'/renders',exist_ok=True)
+b.ops.wm.read_factory_settings(use_empty=True)
+s=b.context.scene
+def group(name):
+ global col,parent
+ col=b.data.collections.new(name);s.collection.children.link(col)
+ parent=None
+def put(name,data,p):
+ o=b.data.objects.new(name,data);col.objects.link(o);o.location=p;o.parent=parent
+ return o
+def assembly(name):
+ global parent
+ parent=None;parent=put(name,None,(0,0,0));parent.empty_display_size=.1
+def rgb(h):return tuple((int(h[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
+def mat(name,h,r=.42,m=0,e=0,grain=None):
+ a=b.data.materials.new(name);a.use_nodes=True;t=a.node_tree;n=t.nodes;f=n.get('Principled BSDF').inputs
+ f['Base Color'].default_value=rgb(h);f['Metallic'].default_value=m;f['Roughness'].default_value=r
+ if e:f['Emission Color'].default_value=rgb(h);f['Emission Strength'].default_value=e
+ if grain:
+  h2,k,d=grain
+  q=n.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=k;q.inputs['Detail'].default_value=4
+  t.links.new(n.new('ShaderNodeTexCoord').outputs['Object'],q.inputs[0])
+  ramp=n.new('ShaderNodeValToRGB');u,v=ramp.color_ramp.elements;u.position=.29;v.position=.71;u.color=rgb(h);v.color=rgb(h2)
+  t.links.new(q.outputs[0],ramp.inputs[0]);t.links.new(ramp.outputs[0],f['Base Color'])
+  z=n.new('ShaderNodeBump');z.inputs['Distance'].default_value=d;z.inputs['Strength'].default_value=.45;t.links.new(q.outputs[0],z.inputs['Height']);t.links.new(z.outputs[0],f['Normal'])
+ return a
+ink=mat('Anthracite','24313e',.3,.48);black=mat('Rubber','161b21',.63);white=mat('Ceramic white','f5f7f4',.26,.22);silver=mat('Satin aluminium','bdc7ca',.27,.78);teal=mat('Marine enamel','007e83',.28,.36);lime=mat('Signal mint','42ffbd',.28,.1,2);gold=mat('Safety amber','ffb52d');screen=mat('Display glass','071923',.16,.28);led=mat('Ice LED','dcffff',.24,0,3);red=mat('Ruby lamps','fb2921',.22,.2,.55)
+road=mat('Granite asphalt','373e47',.84,grain=('727577',58,.004));cement=mat('Precast','949996',.68,grain=('ddd9cf',14,.003));paint=mat('Road marking','fffdf2',.7);bay=mat('Resin paving','227979',.74,grain=('51a39b',45,.003));wood=mat('Glulam','995229',.42,grain=('e4a365',4,.001));pv=mat('Silicon','0a1e40',.38,.34);grid=mat('Bus bars','7e9bb8',.32,.6)
+cache={}
+def mesh(name,V,F,a,p=(0,0,0)):
+ d=b.data.meshes.new(name);d.from_pydata(V,[],F);d.update();d.materials.append(a);return put(name,d,p)
+faces=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+def cube(D):return [(x*D[0]/2,y*D[1]/2,z*D[2]/2) for z in (-1,1) for x,y in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+def box(n,p,D,a,w=0,rot=(0,0,0)):
+ key=(D,a)
+ if key in cache:o=put(n,cache[key],p)
+ else:o=mesh(n,cube(D),faces,a,p);cache[key]=o.data
+ o.rotation_euler=rot
+ if w:
+  mod=o.modifiers.new('Edge radii','BEVEL');mod.width=w;mod.segments=3;mod.harden_normals=True
+ return o
+def batch(n,items,a,p=(0,0,0),angle=0):
+ V=[];F=[]
+ for c,D in items:
+  i=len(V);V.extend([(x+c[0],y+c[1],z+c[2]) for x,y,z in cube(D)]);F.extend([tuple(j+i for j in f) for f in faces])
+ o=mesh(n,V,F,a,p);o.rotation_euler.x=angle;return o
+def link(o,A,B):
+ v=Vector(B)-Vector(A);o.rotation_euler=v.to_track_quat('Z','Y').to_euler();return o
+def beam(n,A,B,x,y,a,w=.006):
+ return link(box(n,(Vector(A)+Vector(B))/2,(x,y,(Vector(A)-Vector(B)).length),a,w),A,B)
+def rod(n,A,B,r,a,N=20):
+ L=(Vector(B)-Vector(A)).length;p=(Vector(A)+Vector(B))/2;key=(N,r,round(L,6),a)
+ if key in cache:o=put(n,cache[key],p)
+ else:
+  o=mesh(n,[(r*cos(i*tau/N),r*sin(i*tau/N),z) for z in (-L/2,L/2) for i in range(N)],[(i,(i+1)%N,(i+1)%N+N,i+N) for i in range(N)]+[tuple(reversed(range(N))),tuple(range(N,2*N))],a,p)
+  for f in list(o.data.polygons)[:N]:f.use_smooth=True
+  cache[key]=o.data
+ return link(o,A,B)
+def curve(n,P,r,a,soft=True):
+ d=b.data.curves.new(n,'CURVE');d.dimensions='3D';d.bevel_depth=r;d.bevel_resolution=3;d.use_fill_caps=True
+ l=d.splines.new('BEZIER' if soft else 'POLY')
+ if soft:
+  l.bezier_points.add(len(P)-1)
+  for v,p in zip(l.bezier_points,P):v.co=p;v.handle_left_type=v.handle_right_type='AUTO'
+ else:
+  l.points.add(len(P)-1)
+  for v,p in zip(l.points,P):v.co=(*p,1)
+ d.materials.append(a);return put(n,d,(0,0,0))
+def label(msg,p,size,a,flat=False):
+ d=b.data.curves.new(msg,'FONT');d.body=msg;d.align_x='CENTER';d.align_y='CENTER';d.size=size;d.extrude=.0006;d.materials.append(a)
+ o=put('Lettering '+msg,d,p);o.rotation_euler.x=0 if flat else pi/2
+ if msg.startswith('V O L T'):o.rotation_euler.x+=ang
+group('01 | Forecourt')
+box('Road base',(0,0,-.16),(220,220,.32),road)
+box('Equipment island',(0,2.75,.09),(22,1.5,.18),cement,.045)
+for j in range(7):box('Lane divider %02d'%j,((j-3)*3.4,-.9,.003),(.105,5.8,.006),paint)
+for j in range(-13,14):box('Access road dash',(j*4,-7,.003),(2,.12,.006),paint)
+xs=[(j-2.5)*3.4 for j in range(6)]
+for j,x in enumerate(xs,1):
+ assembly('Parking %02d'%j)
+ box('EV coating',(x,-.9,.001),(3.18,5.8,.002),bay)
+ box('Threshold',(x,-3.76,.004),(3.3,.08,.004),paint)
+ label('0%d'%j,(x,-3.35,.006),.58,paint,True)
+ for h in [-1,1]:
+  box('Wheel stop',(x+h*.69,1.57,.075),(.68,.19,.145),black,.035)
+  for u in [-1,1]:box('Reflector',(x+h*.69+u*.19,1.473,.075),(.17,.008,.075),gold,.003)
+ # painted plug
+ outline=[(-.42,.25),(-.42,-.12),(-.24,-.34),(.24,-.34),(.42,-.12),(.42,.25),(-.42,.25)]
+ V=[]
+ for u,v in outline[:-1]:
+  V.extend([(x+u*k,-1.76+v*k,.005) for k in (.91,1.09)])
+ mesh('Plug marking',V,[(i,i+1,(i+3)%12,(i+2)%12) for i in range(0,12,2)],paint)
+ for h in [-1,1]:box('Pin marking',(x+.21*h,-1.34,.005),(.071,.34,.006),paint)
+ box('Stem marking',(x,-2.25,.005),(.08,.3,.006),paint)
+group('02 | Timber and steel canopy')
+ang=radians(12);C=cos(ang);S=sin(ang)
+def roof(n,x,y,z,D,a,w=0):return box(n,(x,.3+C*y-S*z,4.35+S*y+C*z),D,a,w,(ang,0,0))
+for j,x in enumerate([-10.2,-3.4,3.4,10.2]):
+ assembly('Truss %02d'%j)
+ box('Pier',(x,2.62,.39),(.62,.67,.42),cement,.045)
+ box('Base shoe',(x,2.62,.65),(.5,.54,.1),ink,.012)
+ for h in [-1,1]:
+  for k in [-1,1]:rod('Anchor',(x+h*.205,2.62+k*.21,.7),(x+h*.205,2.62+k*.21,.746),.028,silver,6)
+ box('Column cap',(x,2.62,4.338),(.39,.432,.116),ink,.006,(ang,0,0))
+ box('Laminated column',(x,2.62,2.49),(.34,.38,3.58),wood,.018)
+ for h in [-1,1]:
+  box('Gusset',(x+h*.184,2.62,3.29),(.028,.35,.68),ink,.006)
+  for z in [3.08,3.48]:rod('Bolt',(x+h*.198,2.62,z),(x+h*.33,2.62,z),.043,silver,6)
+  beam('Knee brace',(x+h*.258,2.62,3.08),(x+h*.258,-1.62,3.392),.12,.24,wood)
+ roof('Cantilever',x,0,-.35,(.64,6.85,.34),wood,.016)
+ roof('Bottom flange',x,0,-.533,(.67,6.85,.026),ink)
+assembly('Purlins and ceiling')
+for j in range(10):
+ y=(j-4.5)*.75
+ roof('Purlin',0,y,-.12,(21.88,.1,.12),ink)
+ if j in (2,6):
+  for x in xs:roof('Downlight',x,y,-.2,(1.32,.09,.04),led,.01)
+roof('Roof deck',0,0,-.03,(21.96,6.96,.06),white)
+roof('Front valance',0,-3.49,-.13,(22,.14,.46),teal,.02)
+roof('Edge trim',0,-3.568,.045,(21.98,.018,.035),lime)
+for h in [-1,1]:roof('Return',h*10.94,0,-.12,(.13,6.9,.4),teal,.015)
+for x in [-6.8,0,6.8]:label('V O L T   /   G R O V E',(x,-3.168,3.488),.22,white)
+for j in range(20):
+ assembly('Solar string %02d'%(j+1))
+ for k in range(3):
+  x=(j-9.5)*1.083;y=(k-1)*2.25
+  roof('Frame',x,y,.032,(1.074,2.239,.064),silver)
+  roof('Module',x,y,.067,(1.039,2.204,.006),pv)
+  batch('Cell contacts',[((u*.169,0,0),(.012,2.19,.001)) for u in range(-3,4)]+[((0,v*.18,0),(1.03,.012,.001)) for v in range(-6,7)],grid,(x,.3+C*y-S*.071,4.35+S*y+C*.071),ang)
+group('03 | Charging hardware')
+for j,X in enumerate(xs,1):
+ x=X-.86
+ assembly('DC terminal %02d'%j)
+ def panel(n,y,z,w,d,h,a,r=.008):return box(n,(x,y,z),(w,d,h),a,r)
+ panel('Foot',2.68,.26,.81,.62,.16,ink,.03)
+ panel('Body',2.68,1.28,.7,.51,1.88,white,.067)
+ panel('Face',2.418,1.37,.56,.058,1.55,ink,.026)
+ panel('Status',2.38,2.035,.39,.018,.032,lime)
+ label('DC   /   0%d'%j,(x,2.383,1.895),.097,white)
+ panel('Touchscreen',2.381,1.56,.445,.022,.405,screen)
+ label('68 %' if j==2 else 'READY',(x,2.367,1.61),.102,lime)
+ label('92 kW   |   14 min' if j==2 else 'PLUG TO BEGIN',(x,2.367,1.47),.037,white)
+ panel('Card reader',2.367,1.18,.178,.052,.15,black)
+ label('TAP',(x,2.338,1.18),.045,white)
+ for i in range(9):panel('Cooling grille',2.38,.698+i*.029,.407,.02,.011,black,.002)
+ for h in [-1,1]:
+  box('Service seam',(x+h*.351,2.68,1.23),(.006,.39,1.53),silver,.002)
+  for z in [.53,1.95]:rod('Latch',(x+h*.354,2.59,z),(x+h*.36,2.59,z),.015,ink,8)
+ rod('Disconnect collar',(x+.195,2.39,1.18),(x+.195,2.35,1.18),.052,gold)
+ rod('Emergency stop',(x+.195,2.35,1.18),(x+.195,2.31,1.18),.034,red)
+ rod('Cable gland',(x-.32,2.61,1.86),(x-.43,2.61,1.86),.061,black)
+ box('Holster',(x-.393,2.53,1.38),(.08,.18,.16),ink,.024)
+ P=[(x-.43,2.61,1.86),(x-.62,2.54,1.68)]
+ if j==2:
+  P+=[(x-.79,2.12,.73),(X-1.46,1.51,.38),(X-1.29,1.02,.63),(X-1.2,1,.884)]
+  rod('Coupler',(X-1.25,1,.92),(X-.89,1,.92),.069,black)
+  rod('Live ring',(X-1.02,1,.92),(X-.985,1,.92),.073,lime)
+  beam('Grip',(X-1.2,1,.82),(X-1.16,1,.95),.11,.12,white,.024)
+ else:
+  P+=[(x-.69,2.49,.55),(x-.395,2.17,.457),(x-.373,2.13,1.16)]
+  rod('Handle',(x-.373,2.13,1.16),(x-.39,2.22,1.37),.048,black)
+  rod('Plug',(x-.39,2.22,1.37),(x-.39,2.45,1.38),.063,white)
+ curve('DC power lead',P,.026,black)
+ for h in [-1,1]:
+  a=x+.56*h
+  rod('Bollard base',(a,2.105,.18),(a,2.105,.23),.1,ink)
+  rod('Guard',(a,2.105,.23),(a,2.105,.84),.063,gold)
+  for z in [.64,.75]:rod('Stripe',(a,2.105,z),(a,2.105,z+.054),.064,ink)
+assembly('Service instructions')
+x=-8.05
+for h in [-1,1]:box('Stand',(x+h*.37,2.73,.61),(.062,.09,.86),ink)
+box('Instructions',(x,2.73,1.64),(1.13,.114,1.55),white,.04)
+box('Header',(x,2.664,2.22),(1.06,.024,.29),teal,.01)
+label('HOW TO CHARGE',(x,2.648,2.22),.099,white)
+for j,(a,c) in enumerate([('01   PARK','Switch off your vehicle'),('02   CONNECT','Insert plug until locked'),('03   START','Tap card and confirm'),('04   FINISH','Tap again and return plug')]):
+ label(a,(x,2.667,1.93-j*.28),.084,teal);label(c,(x,2.667,1.826-j*.28),.057,ink)
+assembly('Power distribution')
+x=9.12
+box('Plinth',(x,2.83,.29),(1.41,.95,.22),cement,.02)
+box('Switchboard',(x,2.83,1.22),(1.32,.78,1.64),silver,.018)
+box('Drip cap',(x,2.83,2.07),(1.41,.88,.06),ink,.01)
+for h in [-1,1]:
+ box('Door',(x+.322*h,2.42,1.22),(.633,.04,1.59),white,.01)
+ box('Lock',(x+.086*h,2.374,1.24),(.045,.052,.16),ink,.01)
+ for i in range(8):box('Louver',(x+.322*h,2.383,.55+.036*i),(.44,.04,.018),silver)
+box('Hazard plaque',(x,2.39,1.72),(.47,.016,.153),gold)
+label('!   480 V',(x,2.378,1.72),.094,black)
+group('04 | Concept coupe')
+assembly('Aurora touring EV')
+body=mat('Pearl frost','c2dae1',.19,.54);glass=mat('Solar control glazing','182c40',.125,.56)
+X=-5.1
+def car(x,y,z):return (X+x,y-.64,z)
+def loft(n,rings,a,smooth=True):
+ N=len(rings[0]);V=sum(rings,[]);F=[(i*N+j,i*N+(j+1)%N,(i+1)*N+(j+1)%N,(i+1)*N+j) for i in range(len(rings)-1) for j in range(N)]
+ F.extend([tuple(reversed(range(N))),tuple(range(len(V)-N,len(V)))])
+ o=mesh(n,V,F,a)
+ for f in list(o.data.polygons)[:-2]:f.use_smooth=smooth
+ return o
+ys=sorted(set([round(-2.3+i*.05,4) for i in range(93)]+[t+h*.405 for t in [-1.42,1.42] for h in [-1,1]]))
+def width(y):return .944-.158*(abs(y)/2.3)**8
+def belt(y):return .86+.04*y-.235*(max(0,-y-1.34))**2-.102*max(0,y-2)**2*10
+def arch(y):return .346+sqrt(max(0,.405**2-(abs(y)-1.42)**2)) if abs(abs(y)-1.42)<=.405 else .183
+rings=[]
+for y in ys:
+ w=width(y);z=belt(y);l=arch(y)
+ side=[(.685,.18),(.69,l),(w-.046,l),(w,l+.033),(w+.011,(l+z)/2),(w,z-.038),(w-.042,z),(w*.78,z+.043)]
+ rings.append([car(x,y,t) for x,t in side]+[car(-x,y,t) for x,t in side[::-1]])
+loft('Sculpted monocoque',rings,body)
+profiles=[(-1.14,.865,.796),(-1,.964,.777),(-.48,1.37,.683),(-.28,1.453,.665),(0,1.492,.66),(.66,1.486,.661),(.93,1.439,.673),(1.61,1.087,.772),(1.88,.978,.815)]
+def cabin(y,t,w):
+ z=belt(y);return [car(x,y,h) for x,h in [(.824,z),(.85,z+.042),(w,t-.024),(w-.046,t),(0,t+.044),(-w+.046,t),(-w,t-.024),(-.85,z+.042),(-.824,z)]]
+loft('Panoramic glass',[cabin(*q) for q in profiles],glass)
+for h in [-1,1]:
+ curve('Roof rail',[car(h*w,y,t) for y,t,w in profiles],.033,body)
+ curve('Beltline',[car(h*.856,y,belt(y)+.036) for y,t,w in profiles],.018,silver)
+ for y,t,w in [profiles[4],profiles[6]]:
+  beam('Pillar',car(h*.852,y,belt(y)+.045),car(h*w,y,t),.08,.046,ink)
+ for y in [-.91,.23,1.06]:
+  curve('Door gap',[car(h*(width(y)+dx),y,z) for dx,z in [(-.035,belt(y)),(.005,belt(y)-.08),(.012,(arch(y)+belt(y))/2),(-.009,arch(y)+.026)]],.004,ink)
+ for y in [.024,.88]:box('Flush handle',car(h*.952,y,belt(y)-.092),(.025,.166,.033),ink,.011)
+ beam('Mirror arm',car(h*.84,-.71,.909),car(h*1.022,-.71,.997),.055,.046,ink)
+ box('Mirror',car(h*1.045,-.71,1.018),(.232,.15,.106),body,.048)
+ box('Rocker',car(h*.915,0,.184),(.074,2.01,.096),ink,.025)
+ for y in [-1.42,1.42]:
+  def wheel(n,u,v,r,a):rod(n,car(h*u,y,.35),car(h*v,y,.35),r,a,64)
+  wheel('Tyre',.706,.934,.348,black);wheel('Rim',.934,.943,.261,silver);wheel('Inset',.943,.946,.241,ink);wheel('Motor hub',.946,.969,.069,silver)
+  for k in range(10):
+   q=tau*k/10
+   beam('Turbine spoke',car(h*.95,y+.062*cos(q),.35+.062*sin(q)),car(h*.95,y+.241*cos(q+.21),.35+.241*sin(q+.21)),.032,.043,silver,.006)
+  curve('Arch molding',[car(h*(width(y+.405*cos(q))+.001),y+.405*cos(q),.359+.405*sin(q)) for q in [i*pi/36 for i in range(37)]],.018,ink)
+ box('Projector housing',car(h*.548,-2.302,.505),(.458,.07,.107),ink,.034)
+ box('Blade light',car(h*.55,-2.34,.525),(.39,.018,.025),led,.008)
+ curve('Light return',[car(h*.748,-2.33,.522),car(h*.823,-2.207,.569),car(h*.9,-2,.622)],.014,led)
+box('Air inlet',car(0,-2.312,.303),(1.43,.056,.178),ink,.027)
+for j in range(4):box('Inlet slat',car(0,-2.345,.24+.036*j),(1.26,.01,.01),black)
+box('Splitter',car(0,-2.275,.178),(1.58,.164,.055),black,.021)
+box('Tail lamp',car(0,2.303,.797),(1.49,.037,.072),red,.018)
+box('Rear diffuser',car(0,2.301,.267),(1.5,.043,.15),ink,.021)
+box('Charging port',car(-.924,1.64,.901),(.06,.194,.146),ink,.025)
+group('05 | Landscape')
+soil=mat('Mulch','4f3727',.8,grain=('856046',22,.008));bark=mat('Bark','544234',.8,grain=('887055',6,.01))
+leaves=[mat('Leaf '+h,h,.65) for h in ['335533','578039','739544','94a944','a6bf54']]
+def foliage(n,clusters,count,size):
+ V=[];F=[];idx=[]
+ for x,y,z,r,h in clusters:
+  for i in range(count):
+   q=R(0,tau);t=R(-1,1);l=R(.3,1)**.5;rr=r*l*sqrt(1-t*t)
+   p=Vector((x+rr*cos(q),y+rr*sin(q),z+t*l*h))
+   a=q+R(-1,1);u=Vector((cos(a),sin(a),R(-.9,1.2)))*size;v=Vector((-sin(a),cos(a),R(-.7,.7)))*size*.53
+   k=len(V);V.extend([p-u,p-v,p+u,p+v,p+Vector((0,0,size*.32))])
+   for j in range(4):F.append((k+j,k+(j+1)%4,k+4))
+   idx.extend([max(0,min(4,int(1.9+t+R(-1.65,1.65))))]*4)
+ o=mesh(n,V,F,leaves[0])
+ for a in leaves[1:]:o.data.materials.append(a)
+ o.data.polygons.foreach_set('material_index',idx)
+ return o
+for j,(x,y,w,d) in enumerate([(0,6.12,26,5.1),(-12.2,.02,1.6,7.1),(12.2,.02,1.6,7.1)]):
+ assembly('Garden %02d'%j)
+ box('Bed',(x,y,.088),(w,d,.176),soil)
+ for h in [-1,1]:
+  box('Curb',(x,y+h*(d+.12)/2,.113),(w+.24,.12,.226),cement,.016)
+  box('End',(x+h*(w+.12)/2,y,.113),(.12,d,.226),cement,.016)
+ foliage('Hedges',[(x+R(-w/2+.36,w/2-.36),y+R(-d/2+.36,d/2-.36),.43,.42,R(.24,.47)) for i in range(int(w*d*3))],130,.079)
+for j,(x,y) in enumerate([(x,7.64) for x in [-11.6,-7,-2,3,7.6,11.6]]+[(i*5,15+R(-2,2)) for i in range(-7,8)]+[(h*16,i*5) for h in [-1,1] for i in range(-3,3)]):
+ assembly('Broadleaf %02d'%j)
+ H=R(5.4,7.8);rod('Trunk',(x,y,0),(x,y,H*.66),.138,bark)
+ clusters=[]
+ for i in range(13):
+  q=i*2.4;r=R(.42,1.92);p=(x+r*cos(q),y+r*sin(q),H-r*.78+R(-.45,.45))
+  rod('Branch',(x,y,H*R(.37,.63)),p,.054,bark,9);clusters.append((*p,R(.93,1.45),1.3))
+ if j<3:tree=foliage('Crown',clusters,420,.133);templates=globals().get('templates',[])+[(tree,x,y,H)]
+ else:
+  obj,xx,yy,hh=templates[j%3];put('Crown instance',obj.data,(x-xx,y-yy,H-hh))
+group('06 | District')
+wall=mat('Stone cladding','b6afa2',.74,grain=('eee5d6',4,.003));window=mat('Reflective curtain wall','46647b',.16,.65)
+for j in range(-5,6):
+ x=j*12;y=R(34,50);H=random.randint(2,4)*3.4
+ assembly('Office %02d'%(j+6))
+ box('Masonry',(x,y,H/2),(11.8,11,H),wall,.055)
+ box('Parapet',(x,y,H),(12,11.2,.32),silver)
+ box('Plant room',(x,y,H+.99),(6,5,1.66),cement)
+ for k in range(round(H/3.4)):
+  z=k*3.4+1.77
+  for h in [-1,1]:
+   box('Window ribbon',(x,y+h*5.51,z),(11.42,.045,2.18),window)
+   box('Side window',(x+h*5.91,y,z),(.048,10.5,2.18),window)
+   box('Brise soleil',(x,y+h*5.62,z+1.12),(11.76,.45,.094),white)
+   for i in range(-5,6):box('Mullion',(x+i*1.09,y+h*5.56,z),(.069,.09,2.18),silver)
+for h in [-1,1]:
+ box('Sidewalk',(0,h*16,.074),(104,6,.148),cement,.027)
+ for i in range(-5,6):
+  if h<0 and abs(i)<3:continue
+  x=i*9
+  rod('Streetlight',(x,h*13.5,.148),(x,h*13.5,6),.072,ink)
+  box('Luminaire',(x,h*12.86,6),(.31,1.47,.11),ink,.04)
+  box('Lens',(x,h*12.5,5.94),(.26,.61,.018),white)
+group('07 | Daylight and optics')
+s.world=b.data.worlds.new('Clear day');s.world.use_nodes=True
+t=s.world.node_tree;bg=t.nodes.get('Background');sky=t.nodes.new('ShaderNodeTexSky');sky.sky_type='NISHITA' if b.app.version<(5,0,0) else 'MULTIPLE_SCATTERING'
+sky.sun_elevation=radians(39);sky.sun_rotation=radians(135);sky.sun_disc=False
+t.links.new(sky.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.32
+mix=t.nodes.new('ShaderNodeMixShader');skyview=t.nodes.new('ShaderNodeBackground');skyview.inputs[0].default_value=(.32,.64,1,1);skyview.inputs[1].default_value=1.55
+t.links.new(t.nodes.new('ShaderNodeLightPath').outputs[0],mix.inputs[0]);t.links.new(bg.outputs[0],mix.inputs[1]);t.links.new(skyview.outputs[0],mix.inputs[2]);t.links.new(mix.outputs[0],t.nodes.get('World Output').inputs[0])
+sun=b.data.lights.new('Afternoon','SUN');sun.energy=5.6;sun.angle=.085;sun.color=(1,.899,.76)
+put('Sun',sun,(0,0,20)).rotation_euler=Vector((.54,.65,-.92)).to_track_quat('-Z','Y').to_euler()
+def camera(n,p,T,l):
+ d=b.data.cameras.new(n);d.lens=l;o=put(n,d,p);o.rotation_euler=(Vector(T)-Vector(p)).to_track_quat('-Z','Y').to_euler();return o
+cams=[camera('main',(-13,-24,5.95),(-.93,.3,2.23),38),camera('structure',(15,-15,15),(1,.45,2),34),camera('detail',(-9.63,-2.69,1.86),(-6.09,1.85,1.19),51)]
+s.camera=cams[0];s.render.engine='CYCLES';s.cycles.samples=24;s.cycles.max_bounces=4;s.cycles.use_denoising=True
+try:
+ pref=b.context.preferences.addons['cycles'].preferences;pref.compute_device_type='OPTIX';pref.get_devices()
+ for d in pref.devices:d.use=d.type=='OPTIX'
+ if any(d.use for d in pref.devices):s.cycles.device='GPU'
+except Exception as ex:print(ex)
+s.render.resolution_x=1920;s.render.resolution_y=1080;s.render.resolution_percentage=100
+s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
+s.render.image_settings.file_format='PNG';s.render.filepath='//renders/main.png';s.render.use_file_extension=True
+print('Objects:',len(b.data.objects),'Materials:',len(b.data.materials),'Device:',s.cycles.device,flush=True)
+
+b.context.preferences.filepaths.save_version=0
+b.ops.wm.save_as_mainfile(filepath=root+'/result.blend')
+for cam in cams:
+ s.camera=cam;s.render.filepath=root+'/renders/'+cam.name+'.png';b.ops.render.render(write_still=True)
+
+
+

@@ -1,0 +1,22 @@
+Working directory: E:\Orca\work-earn\earn\clawhunt-3727\v6
+Command: E:/tools/blender-5.0.0-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python solution.py
+E:\Orca\work-earn\earn\clawhunt-3727\v6\solution.py:22: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=b.data.materials.new(name);a.use_nodes=True;t=a.node_tree;n=t.nodes;f=n.get('Principled BSDF').inputs
+E:\Orca\work-earn\earn\clawhunt-3727\v6\solution.py:601: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  s.world=b.data.worlds.new('Clear day');s.world.use_nodes=True
+00:02.985  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Objects: 3188 Materials: 33 Device: GPU
+00:18.344  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\main.png'
+00:36.860  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\detail.png'
+00:54.766  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\rear.png'
+01:14.235  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\connection.png'
+01:32.516  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\equipment.png'
+01:47.610  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\structure.png'
+02:05.094  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\spoiler.png'
+02:23.672  render           | Saved: 'E:\Orca\work-earn\earn\clawhunt-3727\v6\renders\closed.png'
+Info: Saved as "result.blend"
+Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 11:06:54)
+
+Blender quit
+Exit code: 0
+Elapsed seconds: 143.9533085

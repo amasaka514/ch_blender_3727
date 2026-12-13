@@ -1,0 +1,27 @@
+Photographic references for Station v3
+
+The following unmodified photographs are distributed separately from the original Blender geometry. Each is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+Please retain attribution, source and license notices when redistributing. Indicate changes and use the same or a compatible license for adaptations of these photographs.
+
+CCS (Type2 Combo) Charging Plug Side VIew — Danilo Bargen
+https://commons.wikimedia.org/wiki/File:CCS_(Type2_Combo)_Charging_Plug_Side_VIew.jpg
+
+Electric Vehicle Charging Port 2 — Esthee2010
+https://commons.wikimedia.org/wiki/File:Electric_Vehicle_Charging_Port_2.jpg
+
+Electrify America DC fast charging station — Oleg Yunakov
+https://commons.wikimedia.org/wiki/File:Electrify_America_DC_fast_charging_station.jpg
+
+The two original layout photographs are CC0. Their credits and source pages are in station-cc0.json.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+No photographs are used as textures. Photograph licenses do not imply endorsement or grant trademark or personality rights.
+
+2020 Hyundai Ioniq Premium SE EV facelift Rear — Vauxford
+https://commons.wikimedia.org/wiki/File:2020_Hyundai_Ioniq_Premium_SE_EV_facelift_Rear.jpg
+Unmodified. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Buick LaCrosse Rear Lip Spoiler — Data Aficionado
+https://commons.wikimedia.org/wiki/File:Buick_LaCrosse_Rear_Lip_Spoiler.jpg
+Unmodified. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/

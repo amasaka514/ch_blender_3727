@@ -1,0 +1,514 @@
+{
+ "rubric_sha256": "sha256:46a0664d5e034d2e0467ef5f09c18ddf8431e32e0cd10b7bfdcf601857229be1",
+ "rubric_sha256_at_review": "sha256:46a0664d5e034d2e0467ef5f09c18ddf8431e32e0cd10b7bfdcf601857229be1",
+ "baseline_refs": [
+  "baseline/solution.py",
+  "baseline/result.blend",
+  "baseline/renders/main.png"
+ ],
+ "final_refs": [
+  "solution.py",
+  "result.blend",
+  "renders/main.png",
+  "renders/structure.png",
+  "renders/detail.png"
+ ],
+ "reviews": [
+  {
+   "review_type": "self",
+   "reviewer": {
+    "type": "model",
+    "provider": "zai (via Hermes)",
+    "model": "mistral/zai-glm-5-4",
+    "agent": "miyu",
+    "note": "由模型看图自评，不是真人评分"
+   },
+   "reviewed_at": "2026-12-13T11:21:16+08:00",
+   "criteria": [
+    {
+     "criterion_id": "required_content",
+     "dimension": "requirement_fit",
+     "weight": 11,
+     "critical": true,
+     "baseline_score": 75,
+     "final_score": 100,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "基线七类内容齐全，但充电枪线悬空、未接入车口；最终版枪线连续插入车口，说明牌每桩一块。"
+    },
+    {
+     "criterion_id": "physical_surroundings",
+     "dimension": "requirement_fit",
+     "weight": 6,
+     "critical": true,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版都有实体道路、绿化、行道树和远景楼群，未用环境贴图；远景楼群仍较简化，两版相同。"
+    },
+    {
+     "criterion_id": "original_static_scene",
+     "dimension": "requirement_fit",
+     "weight": 5,
+     "critical": true,
+     "baseline_score": 100,
+     "final_score": 100,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版均无人物、无动画，招牌文字为自拟的 VOLT / GROVE，无真实品牌。"
+    },
+    {
+     "criterion_id": "contact",
+     "dimension": "geometry_modeling",
+     "weight": 6,
+     "critical": true,
+     "baseline_score": 50,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "基线绿篱与充电桩、立柱有穿插嫌疑，小物件接触阴影弱；最终版做了穿插审计，枪头与插座端面接触，但画面中仍有接触不清晰处。"
+    },
+    {
+     "criterion_id": "mesh_integrity",
+     "dimension": "geometry_modeling",
+     "weight": 5,
+     "critical": true,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "画面未见明显破面或翻转法线；未逐个网格检查。"
+    },
+    {
+     "criterion_id": "construction_detail",
+     "dimension": "geometry_modeling",
+     "weight": 7,
+     "critical": false,
+     "baseline_score": 25,
+     "final_score": 50,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "基线雨棚是薄板、光伏是平面贴图、无任何线缆；最终版棚下增加了桁架、檩条和灯，但主视图与俯视图中仍看不到支撑结构和线缆导管，光伏板仍是平铺。"
+    },
+    {
+     "criterion_id": "new_condition",
+     "dimension": "material_realism",
+     "weight": 5,
+     "critical": true,
+     "baseline_score": 100,
+     "final_score": 100,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版都是崭新外观，没有锈蚀、破损或污迹。"
+    },
+    {
+     "criterion_id": "surface_response",
+     "dimension": "material_realism",
+     "weight": 7,
+     "critical": false,
+     "baseline_score": 50,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "基线车漆反射弱、玻璃是平色；最终版车漆、枪体塑料、线缆橡胶和指示灯的反射与粗糙度有区分，远景玻璃仍平。"
+    },
+    {
+     "criterion_id": "large_surfaces",
+     "dimension": "material_realism",
+     "weight": 6,
+     "critical": false,
+     "baseline_score": 50,
+     "final_score": 50,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "沥青和车位漆面干净均匀，缺少尺度合适的细节；远景楼群是平面网格，两版相同。"
+    },
+    {
+     "criterion_id": "exposure",
+     "dimension": "lighting_composition",
+     "weight": 6,
+     "critical": true,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版都没有过曝或欠曝，未靠视图曝光提亮。"
+    },
+    {
+     "criterion_id": "noise",
+     "dimension": "lighting_composition",
+     "weight": 5,
+     "critical": true,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版画面干净，未见明显噪点或降噪涂抹。"
+    },
+    {
+     "criterion_id": "daylight",
+     "dimension": "lighting_composition",
+     "weight": 5,
+     "critical": false,
+     "baseline_score": 50,
+     "final_score": 50,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版光线都偏平、方向不明显，雨棚下方与露天区域亮度接近，棚下投影很弱。"
+    },
+    {
+     "criterion_id": "composition",
+     "dimension": "lighting_composition",
+     "weight": 6,
+     "critical": false,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "主视图能完整展示充电站；补充视角中有一张是从雨棚上方俯视，看不到棚下结构。"
+    },
+    {
+     "criterion_id": "separate_parts",
+     "dimension": "engineering_editability",
+     "weight": 4,
+     "critical": true,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "代码按对象建件并设置父子层级，未在 Blender 里逐件选取验证。"
+    },
+    {
+     "criterion_id": "organization",
+     "dimension": "engineering_editability",
+     "weight": 3,
+     "critical": false,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "对象、集合和材质有命名和编号，未逐项核对。"
+    },
+    {
+     "criterion_id": "transform_efficiency",
+     "dimension": "engineering_editability",
+     "weight": 3,
+     "critical": false,
+     "baseline_score": 75,
+     "final_score": 75,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "重复构件使用了实例或合并，未逐项核对缩放。"
+    },
+    {
+     "criterion_id": "first_run",
+     "dimension": "code_reproducibility",
+     "weight": 4,
+     "critical": true,
+     "baseline_score": 100,
+     "final_score": 100,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版都在 Blender 5.0.0 后台从空场景一次生成工程和渲染，日志在包内。"
+    },
+    {
+     "criterion_id": "compliant_build",
+     "dimension": "code_reproducibility",
+     "weight": 3,
+     "critical": true,
+     "baseline_score": 100,
+     "final_score": 100,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "两版都由自写 bpy 代码从空场景生成，未导入成品模型或 .blend。"
+    },
+    {
+     "criterion_id": "independent_rerun",
+     "dimension": "code_reproducibility",
+     "weight": 3,
+     "critical": true,
+     "baseline_score": 50,
+     "final_score": 50,
+     "evidence": [
+      {
+       "path": "baseline/renders/main.png",
+       "locator": "基线主视图"
+      },
+      {
+       "path": "renders/main.png",
+       "locator": "最终版主视图"
+      },
+      {
+       "path": "comparison/report.md",
+       "locator": "逐轮前后对比"
+      }
+     ],
+     "reason": "基线未做独立复跑；最终版的独立复跑尚未完成。"
+    }
+   ],
+   "baseline_total": 69.0,
+   "final_total": 76.75,
+   "delta": 7.75,
+   "dimension_totals": {
+    "requirement_fit": {
+     "weight": 22,
+     "baseline": 17.75,
+     "final": 20.5,
+     "final_ratio": 0.932
+    },
+    "geometry_modeling": {
+     "weight": 18,
+     "baseline": 8.5,
+     "final": 11.75,
+     "final_ratio": 0.653
+    },
+    "material_realism": {
+     "weight": 18,
+     "baseline": 11.5,
+     "final": 13.25,
+     "final_ratio": 0.736
+    },
+    "lighting_composition": {
+     "weight": 22,
+     "baseline": 15.25,
+     "final": 15.25,
+     "final_ratio": 0.693
+    },
+    "engineering_editability": {
+     "weight": 10,
+     "baseline": 7.5,
+     "final": 7.5,
+     "final_ratio": 0.75
+    },
+    "code_reproducibility": {
+     "weight": 10,
+     "baseline": 8.5,
+     "final": 8.5,
+     "final_ratio": 0.85
+    }
+   }
+  }
+ ],
+ "thresholds": {
+  "final_total_min": 85,
+  "dimension_ratio_min": 0.8,
+  "delta_min": 15
+ }
+}

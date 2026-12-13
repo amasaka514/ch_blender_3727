@@ -1,0 +1,9 @@
+00:00.328  blend            | Read blend: "E:\Orca\work-earn\earn\clawhunt-3727\v5\result.blend"
+{"blender": "5.0.0", "objects": 3185, "materials": 33, "collections": 7, "main_camera": "main", "lens_mm": 38.0, "exposure": 0.0, "resolution": [1920, 1080], "samples": 48, "scale_errors": [], "action_count": 0, "animated": [], "linked_libraries": 0, "image_textures": [], "counts": {"DC terminal": 6, "Quick guide": 6, "EV coating": 6, "Lane divider": 7, "Module": 60, "Truss": 4, "Aurora touring": 1, "Power distribution": 1, "Garden": 3, "Office": 11, "Broadleaf": 33, "Liquid cooled": 6, "Connector housing": 6, "Inlet tub": 1, "Flush painted": 1, "Liftback": 1, "Wraparound": 4, "Streetlight": 17}, "bounds_checked": 3065, "vegetation_meshes_excluded_from_triangle_test": 36, "candidate_pairs": 19442, "surface_contacts": 3882, "isolated_bounds_over_5mm": [], "wheel_bottom_mm": [2.0, 2.0, 2.0, 2.0], "cross_assembly": {"Cantilever + Front valance": 4, "Cantilever + Purlin": 40, "Lid clevis + Swing link": 2}}
+No triangle crossing Counter({'Crown instance': 30, 'Charge bar': 25, 'Reflector': 24, 'Line': 18, 'Latch': 18, 'Wheel stop': 12, 'Plug marking': 6, 'Crown': 3, 'Hedges': 3, 'Plant room': 2, 'Dock opening': 2, 'Axle end': 2, 'Thumb latch': 1, 'Hazard plaque': 1})
+Separated {}
+Targeted checks: {'before.tsv': {'cable_vs_supports': 9, 'tire_vs_shell': 4, 'hinge_vs_shell_or_seal': 3, 'lid_vs_shell_or_seal': 0, 'lighting_vs_wood': 5, 'guard_vs_flex_boot': 42, 'indicator_vs_screw': 0, 'column_vs_cantilever': 8, 'curb_vs_adjacent': 11}, 'contacts.tsv': {'cable_vs_supports': 0, 'tire_vs_shell': 0, 'hinge_vs_shell_or_seal': 0, 'lid_vs_shell_or_seal': 0, 'lighting_vs_wood': 0, 'guard_vs_flex_boot': 0, 'indicator_vs_screw': 0, 'column_vs_cantilever': 0, 'curb_vs_adjacent': 0}}
+Maximum canopy contact depth mm: 0.00066
+Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 11:06:54)
+
+Blender quit
