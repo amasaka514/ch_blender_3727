@@ -42,6 +42,7 @@
  "file_hashes": {
   "execution.log": "sha256:5de7f8ebc698d081f30e969d7ffd27df2b9774d71576d25fcb4b0765e63d6e8c",
   "prompt.md": "sha256:4bca952df73cd018970c347b7b5c2b132f64472f0eb1f58e9475ebc451556168",
+  "qc.json": "sha256:7074e5d6fc433765381fb5c69efbebd4b510d206a5a504584199f8c1604f7caa",
   "report.md": "sha256:bc1c261ee8d4d11fd3218fd7bb4c8d19ea2514051f6624a4f1a0195d0053aab3",
   "result.blend": "sha256:d1165eff7dc1964f119b9f637b4d011689556c96d7a05270622096dda3d468f6",
   "rubric.json": "sha256:46a0664d5e034d2e0467ef5f09c18ddf8431e32e0cd10b7bfdcf601857229be1",
@@ -162,5 +163,5 @@
   "renders/main.png": "sha256:c2840aec192037a585498b281b8a7494093415b1aeb61a109db9a88e87af04f1",
   "renders/structure.png": "sha256:e61d9a5c5635a4537e7aec068fbdbec0ed782e4d3de594b7b5078acf9f7e0174"
  },
- "generated_at": "2026-12-13T11:24:41+08:00"
+ "generated_at": "2026-12-13T11:25:55+08:00"
 }
